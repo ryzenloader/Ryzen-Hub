@@ -10,7 +10,7 @@ local StarterGui = cloneref(game:GetService("StarterGui"))
 local LocalPlayer = Players.LocalPlayer
 
 -- CONFIGURATION: Change this to your GitHub username and repo name!
-local GITHUB_USER = "YOUR_GITHUB_USERNAME"
+local GITHUB_USER = "ryzenloader"
 local GITHUB_REPO = "Ryzen-Hub"
 local BRANCH = "main"
 
