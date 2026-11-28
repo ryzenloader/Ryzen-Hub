@@ -31,7 +31,7 @@ local gameId = game.GameId
 local targetGame = SupportedGames[placeId] or SupportedGames[gameId]
 
 local scriptFile = "universal.lua"
-local gameTitle = "Universal"
+local gameTitle = "Universal Emotes & Animations"
 
 if targetGame then
     scriptFile = targetGame.File
