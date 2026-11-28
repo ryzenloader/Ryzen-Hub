@@ -1,6 +1,6 @@
 --!nocheck
 --!nolint
--- [[ ⚽ RYZEN HUB — UNIVERSAL DISPATCHER ⚽ ]]
+-- [[ ⚽ RYZEN HUB — UNIVERSAL GAME GATEWAY ⚽ ]]
 
 if not game:IsLoaded() then game.Loaded:Wait() end
 
@@ -9,32 +9,23 @@ local Players = cloneref(game:GetService("Players"))
 local StarterGui = cloneref(game:GetService("StarterGui"))
 local LocalPlayer = Players.LocalPlayer
 
--- Change this to your GitHub username / repo
+-- CONFIGURATION: Change this to your GitHub username and repo name!
 local GITHUB_USER = "YOUR_GITHUB_USERNAME"
 local GITHUB_REPO = "Ryzen-Hub"
 local BRANCH = "main"
 
 local BASE_URL = string.format("https://raw.githubusercontent.com/%s/%s/%s/games/", GITHUB_USER, GITHUB_REPO, BRANCH)
 
+-- 🎮 GAME MANIFEST (Add PlaceIds or GameIds here)
 local SupportedGames = {
     -- Ragdoll Soccer
     [106931373443671] = { Name = "Ragdoll Soccer", File = "ragdoll_soccer.lua" },
     [134415766792804] = { Name = "Ragdoll Soccer", File = "ragdoll_soccer.lua" },
     [76989843787467]  = { Name = "Ragdoll Soccer", File = "ragdoll_soccer.lua" },
     [10770730129]     = { Name = "Ragdoll Soccer", File = "ragdoll_soccer.lua" },
-
-    -- Blade Ball
-    [13772394625]     = { Name = "Blade Ball", File = "blade_ball.lua" },
-    [14732610803]     = { Name = "Blade Ball", File = "blade_ball.lua" },
-
-    -- Arsenal
-    [286090429]       = { Name = "Arsenal", File = "arsenal.lua" },
-
-    -- Da Hood
-    [2788229376]      = { Name = "Da Hood", File = "da_hood.lua" },
-    [16033173781]     = { Name = "Da Hood", File = "da_hood.lua" },
 }
 
+-- 🔍 DETECT GAME
 local placeId = game.PlaceId
 local gameId = game.GameId
 local targetGame = SupportedGames[placeId] or SupportedGames[gameId]
@@ -47,6 +38,7 @@ if targetGame then
     gameTitle = targetGame.Name
 end
 
+-- 🔔 NOTIFY PLAYER
 pcall(function()
     StarterGui:SetCore("SendNotification", {
         Title = "Ryzen Hub",
@@ -55,19 +47,25 @@ pcall(function()
     })
 end)
 
+-- 🚀 FETCH & EXECUTE
 task.spawn(function()
     local targetUrl = BASE_URL .. scriptFile
-    local ok, res = pcall(game.HttpGet, game, targetUrl)
     
-    if not ok or not res or #res < 50 then
+    local success, response = pcall(function()
+        return game:HttpGet(targetUrl)
+    end)
+
+    if not success or not response or #response < 50 then
+        -- If specific game script fails to fetch, fallback to universal
+        warn(string.format("[Ryzen Hub] Failed to fetch %s. Falling back to universal...", scriptFile))
         targetUrl = BASE_URL .. "universal.lua"
-        res = game:HttpGet(targetUrl)
+        response = game:HttpGet(targetUrl)
     end
-    
-    local fn, err = loadstring(res)
-    if fn then
-        fn()
+
+    local execute, err = loadstring(response)
+    if execute then
+        execute()
     else
-        warn("[Ryzen Hub] Load error:", err)
+        warn("[Ryzen Hub] Error executing script:", err)
     end
 end)

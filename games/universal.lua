@@ -1,5 +1,6 @@
+--!nocheck
+--!nolint
 -- [[ ⚽ RYZEN HUB — UNIVERSAL ENGINE ⚽ ]]
--- Supported: Universal movement & utility fallback
 
 local cloneref = cloneref or function(v) return v end
 local Players = cloneref(game:GetService("Players"))
@@ -9,9 +10,9 @@ local LocalPlayer = Players.LocalPlayer
 pcall(function()
     StarterGui:SetCore("SendNotification", {
         Title = "Ryzen Hub",
-        Text = "Game not specifically supported. Universal active!",
-        Duration = 3.5,
+        Text = "Universal script active! (Game not specifically listed)",
+        Duration = 4,
     })
 end)
 
-print("[Ryzen Hub] Universal loaded successfully!")
+print("RYZEN UNIVERSAL LOADED")

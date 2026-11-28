@@ -1,6 +1,6 @@
-# ⚽ Ryzen Hub Universal
+# ⚽ Ryzen Hub
 
-A high-performance, modular Roblox multi-game script hub.
+A clean, modular Roblox script hub hosted on GitHub.
 
 ## 🚀 Official Loadstring
 ```lua
@@ -9,7 +9,4 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/
 
 ## 🎮 Supported Games
 - **Ragdoll Soccer**
-- **Blade Ball**
-- **Arsenal**
-- **Da Hood**
 - **Universal Fallback**
