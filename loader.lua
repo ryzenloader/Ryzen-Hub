@@ -5,9 +5,17 @@
 if not game:IsLoaded() then game.Loaded:Wait() end
 
 local cloneref = cloneref or function(v) return v end
+local getgenv = getgenv or function() return _G end
 local Players = cloneref(game:GetService("Players"))
 local StarterGui = cloneref(game:GetService("StarterGui"))
 local LocalPlayer = Players.LocalPlayer
+
+-- Auto-re-execute on teleport / rejoin
+local qot = queue_on_teleport or queueonteleport or (type(syn) == "table" and syn.queue_on_teleport)
+if type(qot) == "function" and not getgenv().__RYZEN_QOT then
+    getgenv().__RYZEN_QOT = true
+    pcall(qot, [[loadstring(game:HttpGet("https://raw.githubusercontent.com/ryzenloader/Ryzen-Hub/main/loader.lua"))()]])
+end
 
 -- CONFIGURATION: Change this to your GitHub username and repo name!
 local GITHUB_USER = "ryzenloader"
