@@ -24,14 +24,28 @@ local BRANCH = "main"
 
 local BASE_URL = string.format("https://raw.githubusercontent.com/%s/%s/%s/games/", GITHUB_USER, GITHUB_REPO, BRANCH)
 
--- 🎮 GAME MANIFEST (Add PlaceIds or GameIds here)
-local SupportedGames = {
-    -- Ragdoll Soccer
-    [106931373443671] = { Name = "Ragdoll Soccer", File = "ragdoll_soccer.lua" },
-    [134415766792804] = { Name = "Ragdoll Soccer", File = "ragdoll_soccer.lua" },
-    [76989843787467]  = { Name = "Ragdoll Soccer", File = "ragdoll_soccer.lua" },
-    [10770730129]     = { Name = "Ragdoll Soccer", File = "ragdoll_soccer.lua" },
+-- 🎮 GAME MANIFEST
+-- One entry per game. `Places` is a list of PlaceIds and/or GameIds (both are
+-- checked). To add a game: put games/<file>.lua in the repo, then add an entry.
+local Games = {
+    {
+        Name = "Ragdoll Soccer",
+        File = "ragdoll_soccer.lua",
+        Places = {
+            106931373443671,
+            134415766792804,
+            76989843787467,
+            10770730129,
+        },
+    },
 }
+
+local SupportedGames = {}
+for _, entry in ipairs(Games) do
+    for _, id in ipairs(entry.Places) do
+        SupportedGames[id] = entry
+    end
+end
 
 -- 🔍 DETECT GAME
 local placeId = game.PlaceId
