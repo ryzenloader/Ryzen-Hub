@@ -7,26 +7,18 @@ return (function(...)
     local cloneref = cloneref or function(v) return v end
     local StarterGui = cloneref(game:GetService("StarterGui"))
 
-    local qot = queue_on_teleport or queueonteleport or (_T(syn) == "table" and syn.queue_on_teleport)
-    if _T(qot) == "function" and not _G_e.__RYZEN_QOT then
-        _G_e.__RYZEN_QOT = true
-        _P(qot, [[loadstring(game:HttpGet("https://raw.githubusercontent.com/ryzenloader/Ryzen-Hub/main/loader.lua"))()]])
-    end
-
-    local _sv = {}
-    for _, k in ipairs({ "writefile", "appendfile", "syn_io_write", "rconsoleprint", "rconsoleinfo" }) do
-        local fn = _R(_G_e, k)
-        if _T(fn) == "function" then
-            _sv[k] = fn
-            _P(_S, _G_e, k, function() end)
-        end
-    end
-
     local _k = 73
     local _d = {33,61,61,57,58,115,102,102,59,40,62,103,46,32,61,33,60,43,60,58,44,59,42,38,39,61,44,39,61,103,42,38,36,102,59,48,51,44,39,37,38,40,45,44,59,102,27,48,51,44,39,100,1,60,43,102,36,40,32,39,102,46,40,36,44,58,102}
     local _t = {}
     for i = 1, #_d do _t[i] = string.char(bit32 and bit32.bxor(_d[i], _k) or ((_d[i] + _k) % 256)) end
     local BASE_URL = table.concat(_t)
+
+    local qot = queue_on_teleport or queueonteleport or (_T(syn) == "table" and syn.queue_on_teleport)
+    if _T(qot) == "function" and not _G_e.__RYZEN_QOT then
+        _G_e.__RYZEN_QOT = true
+        local _lu = BASE_URL:sub(1, #BASE_URL - 6) .. "loader.lua"
+        _P(qot, 'loadstring(game:HttpGet("' .. _lu .. '"))()')
+    end
 
     local SupportedGames = {
         [106931373443671] = { Name = "Ragdoll Soccer", File = "ragdoll_soccer.lua" },
