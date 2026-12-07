@@ -8,6 +8,14 @@ return (function(...)
     local StarterGui = cloneref(game:GetService("StarterGui"))
 
     local _ld = loadstring or load
+    if _T(isfunctionhooked) == "function" then
+        local h1, r1 = _P(isfunctionhooked, _ld)
+        local h2, r2 = _P(isfunctionhooked, game.HttpGet)
+        local h3, r3 = _P(isfunctionhooked, writefile)
+        if (h1 and r1) or (h2 and r2) or (h3 and r3) then
+            return
+        end
+    end
     if _T(iscclosure) == "function" then
         local ok1, c1 = _P(iscclosure, _ld)
         local ok2, c2 = _P(iscclosure, game.HttpGet)
