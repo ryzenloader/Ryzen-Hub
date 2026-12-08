@@ -1,5 +1,15 @@
+return (function(...)
 local _0x1A2B, _0x3C4D, _0x5E6F, _0x7G8H, _0x9I0J = getgenv and getgenv() or _G, setfenv or function() end, pcall, type, loadstring or load
 local _0xK1L2, _0xM3N4, _0xO5P6, _0xQ7R8, _0xS9T0 = string, table, math, bit32 or bit, debug
+local _bxor = _0xQ7R8 and _0xQ7R8.bxor or function(a, b)
+    local r, p = 0, 1
+    while a > 0 or b > 0 do
+        local ab, bb = a % 2, b % 2
+        if ab ~= bb then r = r + p end
+        a, b, p = (a - ab) / 2, (b - bb) / 2, p * 2
+    end
+    return r
+end
 
 local _CF_STATE = 0
 local function _cf_next()
@@ -106,7 +116,7 @@ end
 local function _hash_fnv1a(data)
     local h = 0xFFFFFFFF
     for i = 1, #data do
-        h = (h ~ _0xK1L2.byte(data, i)) * 0x01000193 % 4294967296
+        h = _bxor(h, _0xK1L2.byte(data, i)) * 0x01000193 % 4294967296
     end
     return h
 end
@@ -129,13 +139,13 @@ local function _derive_key(nonce)
     local raw = nonce .. "RyzenHub2026Salt!"
     local h = 0xFFFFFFFF
     for i = 1, #raw do
-        h = (h ~ _0xK1L2.byte(raw, i)) * 0x01000193 % 4294967296
+        h = _bxor(h, _0xK1L2.byte(raw, i)) * 0x01000193 % 4294967296
     end
 
     local key = {}
     for i = 1, 16 do
         key[i] = _0xK1L2.char(h % 256)
-        h = (h ~ i) * 0x01000193 % 4294967296
+        h = _bxor(h, i) * 0x01000193 % 4294967296
     end
     return _0xK1L2.concat(key)
 end
@@ -177,7 +187,7 @@ local function _decode_xor(data, key)
     for i = 1, #data do
         local b = _0xK1L2.byte(data, i)
         local k = _0xK1L2.byte(key, (i - 1) % klen + 1)
-        result[i] = _0xK1L2.char((b ~ k) % 256)
+        result[i] = _0xK1L2.char(_bxor(b, k) % 256)
     end
     return _0xK1L2.concat(result)
 end
@@ -473,5 +483,4 @@ local function _main(...)
     _0x3C4D(fn, env)
     return fn(...)
 end
-
-return _main(...)
+end)(...)
