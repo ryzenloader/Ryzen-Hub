@@ -70,10 +70,14 @@ task.defer(function()
 		return
 	end
 
-	task.wait(0.5)
+	task.wait()
 
 	local execute, err = loadstring(response)
+	response = nil
+
 	if execute then
+		collectgarbage("setpause", 110)
+		task.wait()
 		task.defer(execute)
 	else
 		warn("[Ryzen Hub] Error executing script:", err)
