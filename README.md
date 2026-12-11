@@ -9,6 +9,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/ryzenloader/Ryzen-Hub
 
 ## 🎮 Supported Games
 - **Ragdoll Soccer**
+- **Voxel Wars**
 - **Universal Emotes & Animations** (All Games)
 
 ## ➕ Adding a game
