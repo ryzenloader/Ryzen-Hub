@@ -10,24 +10,18 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/ryzenloader/Ryzen-Hub
 ## 🎮 Supported Games
 - **Ragdoll Soccer**
 - **Voxel Wars**
-- **Universal Emotes & Animations** (All Games)
+- **Universal Emotes & Animations** (Just a Baseplate only)
 
 ## ➕ Adding a game
 
-1. Upload the game script to `games/<file>.lua` (e.g. `games/grow_a_garden.lua`).
-2. Add one entry to `Games` in `loader.lua`:
+Add an entry to `SupportedGames` in `loader.lua`:
 
 ```lua
-{
-    Name = "Grow a Garden",
-    File = "grow_a_garden.lua",
-    Places = {
-        126884695634066, -- PlaceId
-        9876543210,      -- more PlaceIds / GameIds for the same script
-    },
-},
+[123456789] = { Name = "Game Name", File = "game_name.lua" },
 ```
 
-The loader checks `game.PlaceId` and `game.GameId` against every `Places` list, so
-one entry can cover a game with several places (like Ragdoll Soccer). Anything
-not listed falls back to `games/universal.lua`.
+Then upload the script to `games/game_name.lua`.
+
+The loader checks `game.PlaceId` and `game.GameId` against the table. If the game
+isn't listed, it falls back to `games/universal.lua` on **Just a Baseplate** only —
+all other unsupported games show a "not supported" notification.
