@@ -21,6 +21,7 @@ local SupportedGames = {
 	[76989843787467]  = { Name = "Ragdoll Soccer", File = "ragdoll_soccer.lua" },
 	[10770730129]     = { Name = "Ragdoll Soccer", File = "ragdoll_soccer.lua" },
 	[78884249003161]  = { Name = "Voxel Wars", File = "voxel_wars.lua" },
+	[10449761463]    = { Name = "The Strongest Battlegrounds", File = "the_strongest_battlegrounds.lua" },
 }
 
 local placeId = game.PlaceId
