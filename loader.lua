@@ -58,7 +58,7 @@ pcall(function()
 	})
 end)
 
-task.spawn(function()
+task.defer(function()
 	local targetUrl = BASE_URL .. scriptFile
 
 	local success, response = pcall(function()
@@ -70,9 +70,11 @@ task.spawn(function()
 		return
 	end
 
+	task.wait(0.5)
+
 	local execute, err = loadstring(response)
 	if execute then
-		execute()
+		task.defer(execute)
 	else
 		warn("[Ryzen Hub] Error executing script:", err)
 	end
