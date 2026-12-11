@@ -27,12 +27,26 @@ local placeId = game.PlaceId
 local gameId = game.GameId
 local targetGame = SupportedGames[placeId] or SupportedGames[gameId]
 
-local scriptFile = "universal.lua"
-local gameTitle = "Universal"
+local scriptFile = nil
+local gameTitle = nil
 
 if targetGame then
 	scriptFile = targetGame.File
 	gameTitle = targetGame.Name
+elseif placeId == 123974602339071 then
+	scriptFile = "universal.lua"
+	gameTitle = "Universal"
+end
+
+if not scriptFile then
+	pcall(function()
+		StarterGui:SetCore("SendNotification", {
+			Title = "Ryzen Hub",
+			Text = "This game is not supported.",
+			Duration = 3,
+		})
+	end)
+	return
 end
 
 pcall(function()
@@ -51,9 +65,8 @@ task.spawn(function()
 	end)
 
 	if not success or not response or #response < 50 then
-		warn(string.format("[Ryzen Hub] Failed to fetch %s. Falling back to universal...", scriptFile))
-		targetUrl = BASE_URL .. "universal.lua"
-		response = game:HttpGet(targetUrl)
+		warn(string.format("[Ryzen Hub] Failed to fetch %s.", scriptFile))
+		return
 	end
 
 	local execute, err = loadstring(response)
